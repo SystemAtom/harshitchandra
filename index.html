@@ -38,6 +38,7 @@ h1,h2,h3,p{margin:0}
 </style>
 </head>
 <body>
+<div id="room" aria-hidden="true"></div>
 <div id="dim" aria-hidden="true"></div>
 <button id="relight" hidden>The lamp is off · <b>Turn it on</b></button>
 
@@ -143,11 +144,13 @@ h1,h2,h3,p{margin:0}
 .lamp-off .emb .glow,.lamp-off .emb .core,.lamp-off .emb .wash{opacity:0;animation:none}
 #crow{transition:box-shadow 1.2s ease}
 .work{position:relative}
-#amb{position:absolute;inset:0;z-index:5;pointer-events:none;transition:opacity 1.4s ease;
-background:radial-gradient(circle at var(--bx,70%) var(--by,50%),rgba(12,10,8,0) 0,rgba(12,10,8,0) calc(var(--r,400px)*.16),rgba(12,10,8,.2) calc(var(--r,400px)*.5),rgba(12,10,8,.14) calc(var(--r,400px)*.95),rgba(12,10,8,.06) calc(var(--r,400px)*1.5),rgba(12,10,8,0) calc(var(--r,400px)*2.2))}
+#amb{position:absolute;inset:0;z-index:5;pointer-events:none;transition:opacity 1.4s ease}
 #amb::after{content:"";position:absolute;inset:0;mix-blend-mode:screen;animation:breathe 5s ease-in-out infinite;
 background:radial-gradient(circle at var(--bx,70%) var(--by,50%),rgba(255,214,150,.5) 0,rgba(255,200,128,.24) calc(var(--r,400px)*.22),rgba(255,196,120,.08) calc(var(--r,400px)*.6),rgba(255,196,120,0) calc(var(--r,400px)*1.1))}
 .lamp-off #amb,.sheetview #amb{opacity:0}
+#room{position:fixed;inset:0;z-index:39;pointer-events:none;transition:opacity 1s ease;
+background:radial-gradient(circle at var(--vx,50%) var(--vy,300vh),rgba(14,11,8,0) 0,rgba(14,11,8,0) calc(var(--rr,600px)*.35),rgba(14,11,8,.07) var(--rr,600px))}
+.lamp-off #room{opacity:0}
 .lsw{position:absolute;bottom:20px;right:20px;z-index:41;display:flex;align-items:center;gap:10px;border:0;background:#fff;border-radius:999px;padding:6px 6px 6px 14px;min-height:44px;box-shadow:0 1px 2px rgba(0,0,0,.08);font-size:14px;color:var(--ink)}
 .lsw-k{width:46px;height:28px;border-radius:999px;background:#1D1D1F;position:relative;transition:background .3s}
 .lsw-k i{position:absolute;top:3px;left:21px;width:22px;height:22px;border-radius:50%;background:#FFE2A8;box-shadow:0 0 12px 2px rgba(255,214,140,.9);transition:left .3s ease,background .3s,box-shadow .3s}
@@ -543,8 +546,14 @@ $('cview').addEventListener('click', (e) => {
     amb.style.setProperty('--bx', (r.left - w.left + r.width * 0.49) + 'px');
     amb.style.setProperty('--by', (r.top - w.top + r.height * 0.405) + 'px');
     amb.style.setProperty('--r', Math.max(260, box.clientWidth * 0.9) + 'px'); };
-  const ro = new ResizeObserver(() => { fit(); place(); }); ro.observe(box); ro.observe(work); fit(); place();
-  addEventListener('load', place);
+  const room = $('room'); let qd = false;
+  const roomUpd = () => { qd = false; const r = box.getBoundingClientRect(), vh = innerHeight;
+    room.style.setProperty('--vx', (r.left + r.width * 0.49) + 'px');
+    room.style.setProperty('--vy', (r.top + r.height * 0.42) + 'px');
+    room.style.setProperty('--rr', (vh * 1.25) + 'px'); };
+  addEventListener('scroll', () => { if (!qd) { qd = true; requestAnimationFrame(roomUpd); } }, { passive: true });
+  const ro = new ResizeObserver(() => { fit(); place(); roomUpd(); }); ro.observe(box); ro.observe(work); fit(); place(); roomUpd();
+  addEventListener('load', () => { place(); roomUpd(); });
   const setLight = (on) => {
     document.body.classList.toggle('lamp-off', !on);
     $('lsw').setAttribute('aria-checked', on);
