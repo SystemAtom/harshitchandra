@@ -35,6 +35,7 @@ h1,h2,h3,p{margin:0}
 @keyframes fade{from{opacity:0}}@keyframes rise{from{opacity:0;transform:translateY(18px)}}
 @media(max-width:700px){.wrap{padding:0 20px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
 </style>
 </head>
 <body>
@@ -149,7 +150,7 @@ h1,h2,h3,p{margin:0}
 background:radial-gradient(circle at var(--bx,70%) var(--by,50%),rgba(255,214,150,.75) 0,rgba(255,200,128,.36) calc(var(--r,400px)*.22),rgba(255,196,120,.12) calc(var(--r,400px)*.6),rgba(255,196,120,0) calc(var(--r,400px)*1.1))}
 .lamp-off #amb,.sheetview #amb{opacity:0}
 #room{position:fixed;inset:0;z-index:39;pointer-events:none;transition:opacity 1s ease;
-background:radial-gradient(circle at var(--vx,50%) var(--vy,300vh),rgba(14,11,8,0) 0,rgba(14,11,8,0) calc(var(--rr,600px)*.16),rgba(14,11,8,.08) calc(var(--rr,600px)*.4),rgba(14,11,8,.15) calc(var(--rr,600px)*.75),rgba(14,11,8,.18) var(--rr,600px))}
+background:radial-gradient(circle at var(--vx,50%) var(--vy,300vh),rgba(14,11,8,0) 0,rgba(14,11,8,0) calc(var(--rr,600px)*.16),rgba(14,11,8,var(--d1,.08)) calc(var(--rr,600px)*.4),rgba(14,11,8,var(--d2,.15)) calc(var(--rr,600px)*.75),rgba(14,11,8,var(--d3,.18)) var(--rr,600px))}
 .lamp-off #room{opacity:0}
 .lsw{position:absolute;bottom:20px;right:20px;z-index:41;display:flex;align-items:center;gap:10px;border:0;background:#fff;border-radius:999px;padding:6px 6px 6px 14px;min-height:44px;box-shadow:0 1px 2px rgba(0,0,0,.08);font-size:14px;color:var(--ink)}
 .lsw-k{width:46px;height:28px;border-radius:999px;background:#1D1D1F;position:relative;transition:background .3s}
@@ -235,7 +236,7 @@ background:radial-gradient(circle at var(--vx,50%) var(--vy,300vh),rgba(14,11,8,
 <svg id="fold" viewBox="0 0 520 400" role="img" aria-label="Ember 36 drawn to scale: the flat sheet with its four bend lines, internal shelf and lamp holder hole, and a side view that folds from flat to finished">
 <g id="flat" transform="translate(40 24)"></g>
 <g id="chain"></g>
-<text x="103" y="392" text-anchor="middle" class="svl">The sheet · 210 × 599 mm</text>
+<text x="103" y="392" text-anchor="middle" class="svl">Sheet · 210 × 599 mm</text>
 <text x="400" y="392" text-anchor="middle" class="svl">Side view · <tspan id="fpct">flat</tspan></text>
 </svg>
 <div class="fctl"><button class="obtn" id="fplay">Fold it</button><input type="range" id="frange" min="0" max="100" value="0" aria-label="How far the sheet is folded"></div>
@@ -313,7 +314,7 @@ background:radial-gradient(circle at var(--vx,50%) var(--vy,300vh),rgba(14,11,8,
 .scale small{display:block;margin-top:14px;font-size:13px;color:#86868B}
 .stats{margin-top:88px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#2C2C2E;border-radius:24px;overflow:hidden;text-align:left}
 .stats div{background:#111113;padding:36px 32px}.stats b{display:block;font-size:clamp(36px,4vw,48px);font-weight:700;letter-spacing:-.035em;line-height:1}.stats p{margin-top:10px;font-size:16px;line-height:1.4;color:#A1A1A6}
-.hl .foot{margin-top:36px;font-size:14px;color:#86868B}
+.hl .hfoot{margin-top:36px;font-size:14px;color:#86868B}
 @media(max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.scale{gap:18px}}
 @media(max-width:520px){.stats{grid-template-columns:1fr}.stats div{padding:28px 24px}}
 </style>
@@ -326,7 +327,7 @@ background:radial-gradient(circle at var(--vx,50%) var(--vy,300vh),rgba(14,11,8,
 <div><div class="b">400</div><small>Sep 2022 · ₹ crore, drawn to scale</small></div>
 </figure>
 <div class="stats" id="stats"></div>
-<p class="foot">National Startup Award (IoT) · India delegation at VivaTech Paris · Worked with BPCL, Reliance-BP, Tata Motors, Ashok Leyland, Axis Bank and ICICI Bank</p>
+<p class="hfoot">National Startup Award (IoT) · India delegation at VivaTech Paris · Worked with BPCL, Reliance-BP, Tata Motors, Ashok Leyland, Axis Bank and ICICI Bank</p>
 </div></section>
 
 <style>
@@ -674,5 +675,23 @@ $('c-close').addEventListener('click', () => dlg.close());
 dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 }
 </script>
+<style>
+/* phones */
+.sheetview .lsw{display:none}
+dialog{overflow:auto;overscroll-behavior:contain}
+.dl .x{position:sticky;top:12px;float:right;margin:-44px -36px 0 0}
+@media(max-width:760px){
+#room{--d1:.04;--d2:.07;--d3:.09}
+.uf{display:flex;flex-direction:column;gap:0}.ufl{display:contents}.uf .stage{order:3;margin-top:4px}.ufl .foot{order:4}
+.foot a,.foot .lk,.ct .links a,.hero .links a:not(.pill){display:inline-flex;align-items:center;min-height:44px}
+.foot{padding-top:12px;gap:4px 24px}
+.nav .wrap>a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.proof a{min-height:40px;display:inline-flex;align-items:center}
+.svl{font-size:20px}
+.xl,.change small,.ring small,.cap{font-size:12px}
+.dl .x{margin:-36px -10px 0 0}
+#relight{bottom:16px;width:max-content;max-width:calc(100% - 32px)}
+}
+</style>
 </body>
 </html>
