@@ -38,6 +38,8 @@ h1,h2,h3,p{margin:0}
 </style>
 </head>
 <body>
+<div id="dim" aria-hidden="true"></div>
+<button id="relight" hidden>The lamp is off · <b>Turn it on</b></button>
 
 <style>
 .nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid #EDEDF0}
@@ -131,9 +133,26 @@ h1,h2,h3,p{margin:0}
 .wv rect{animation:wv 1.2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}@keyframes wv{50%{transform:scaleY(.35)}}
 .cdemo{background:#ECECEC}
 .cdemo .seg{position:absolute;top:20px;left:20px;z-index:2}
-#cphoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.emb{position:absolute;left:0;top:0;width:100%;height:100%}
+.emb img{width:100%;height:100%;display:block;transition:filter 1.2s ease}
+.emb .glow{position:absolute;left:49%;top:40.5%;width:64%;height:60%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,150,.95),rgba(255,196,120,.42) 45%,rgba(255,190,110,0));mix-blend-mode:screen;transition:opacity 1.2s ease;animation:breathe 5s ease-in-out infinite}
+.emb .wash{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 49% 42%,rgba(255,196,120,.38),rgba(255,196,120,.08) 60%,rgba(255,196,120,0));mix-blend-mode:soft-light;transition:opacity 1.2s ease}
+.emb .core{position:absolute;left:49%;top:40.5%;width:13%;height:34%;transform:translate(-50%,-50%);border-radius:45%;background:radial-gradient(closest-side,rgba(255,250,232,1),rgba(255,226,170,.75) 55%,rgba(255,226,170,0));mix-blend-mode:screen;filter:blur(3px);transition:opacity .9s ease}
+@keyframes breathe{50%{opacity:.82}}
+.lamp-off .emb img{filter:brightness(.3) contrast(1.1)}
+.lamp-off .emb .glow,.lamp-off .emb .core,.lamp-off .emb .wash{opacity:0;animation:none}
+#crow{transition:box-shadow 1.2s ease}
+body:not(.lamp-off) #crow{box-shadow:0 40px 160px -20px rgba(255,190,100,.7),0 0 0 1px rgba(255,214,150,.35)}
+.lsw{position:absolute;bottom:20px;right:20px;z-index:41;display:flex;align-items:center;gap:10px;border:0;background:#fff;border-radius:999px;padding:6px 6px 6px 14px;min-height:44px;box-shadow:0 1px 2px rgba(0,0,0,.08);font-size:14px;color:var(--ink)}
+.lsw-k{width:46px;height:28px;border-radius:999px;background:#1D1D1F;position:relative;transition:background .3s}
+.lsw-k i{position:absolute;top:3px;left:21px;width:22px;height:22px;border-radius:50%;background:#FFE2A8;box-shadow:0 0 12px 2px rgba(255,214,140,.9);transition:left .3s ease,background .3s,box-shadow .3s}
+.lsw[aria-checked=false] .lsw-k{background:#C7C7CC}.lsw[aria-checked=false] .lsw-k i{left:3px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+#dim{position:fixed;inset:0;z-index:40;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,rgba(10,10,14,.6),rgba(4,4,6,.82));opacity:0;transition:opacity 1.4s ease}
+.lamp-off #dim{opacity:1}
+#relight{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:41;border:0;border-radius:999px;background:#fff;color:var(--ink);padding:12px 20px;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.35);min-height:44px}
+#relight b{font-weight:600;color:var(--blue)}
 #csheet{width:100%;padding:76px 16px 20px;display:flex;flex-direction:column;align-items:center;gap:12px}
-#csheet[hidden]{display:none}
+#csheet[hidden],.emb[hidden]{display:none}
 #fold{width:100%;max-width:480px;height:auto}
 .svl{font-size:12px;fill:#6E6E73;font-family:Inter,Arial,sans-serif}
 .fctl{display:flex;gap:16px;align-items:center;width:100%;max-width:420px}
@@ -202,7 +221,8 @@ h1,h2,h3,p{margin:0}
 <p class="say">An industrial design studio that designs, makes and sells its own objects. Its first lamp, Ember 36, is cut and folded from a single sheet of aluminium.</p>
 <div class="demo cdemo">
 <div class="seg" role="group" aria-label="Ember 36 view" id="cview"><button data-v="photo" aria-pressed="true">Ember 36</button><button data-v="sheet" aria-pressed="false">One sheet</button></div>
-<img id="cphoto" src="ember36_grey.webp" alt="Ember 36, a table lamp folded from one sheet of aluminium with a fluted glass front" width="900" height="1206" loading="lazy">
+<button class="lsw" id="lsw" role="switch" aria-checked="true" aria-label="Ember 36 light"><span class="lsw-t">Light</span><span class="lsw-k" aria-hidden="true"><i></i></span></button>
+<div class="emb" id="cphoto"><img src="ember36_grey.webp" alt="Ember 36, a table lamp folded from one sheet of aluminium with a fluted glass front" width="900" height="1206"><span class="wash" aria-hidden="true"></span><span class="glow" aria-hidden="true"></span><span class="core" aria-hidden="true"></span></div>
 <div id="csheet" hidden>
 <svg id="fold" viewBox="0 0 520 400" role="img" aria-label="Ember 36 drawn to scale: the flat sheet with its four bend lines, internal shelf and lamp holder hole, and a side view that folds from flat to finished">
 <g id="flat" transform="translate(40 24)"></g>
@@ -505,6 +525,22 @@ $('cview').addEventListener('click', (e) => {
   $('cphoto').hidden = sheet; $('csheet').hidden = !sheet;
   if (sheet) { draw(0); setTimeout(() => play(1), 350); }
 });
+
+// Ember 36 light: on by default; switching it off dims the whole page
+{
+  const box = document.querySelector('.cdemo'), emb = $('cphoto');
+  const fit = () => { const cw = box.clientWidth, ch = box.clientHeight, sc = Math.max(cw / 900, ch / 1206), w = 900 * sc, h = 1206 * sc;
+    emb.style.width = w + 'px'; emb.style.height = h + 'px'; emb.style.left = (cw - w) / 2 + 'px'; emb.style.top = (ch - h) * 0.4 + 'px'; };
+  const ro = new ResizeObserver(fit); ro.observe(box); fit();
+  const setLight = (on) => {
+    document.body.classList.toggle('lamp-off', !on);
+    $('lsw').setAttribute('aria-checked', on);
+    $('relight').hidden = on;
+  };
+  $('lsw').addEventListener('click', () => setLight($('lsw').getAttribute('aria-checked') !== 'true'));
+  $('relight').addEventListener('click', () => setLight(true));
+  setLight(true);
+}
 
 // GhostPost
 const POSTS = ['What I got wrong about pricing', 'The hire I almost didn’t make', 'Why we cut our best feature', 'A customer call that changed the roadmap', 'Three numbers I check every Monday'];
