@@ -135,14 +135,19 @@ h1,h2,h3,p{margin:0}
 .cdemo .seg{position:absolute;top:20px;left:20px;z-index:2}
 .emb{position:absolute;left:0;top:0;width:100%;height:100%}
 .emb img{width:100%;height:100%;display:block;transition:filter 1.2s ease}
-.emb .glow{position:absolute;left:49%;top:40.5%;width:64%;height:60%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,150,.95),rgba(255,196,120,.42) 45%,rgba(255,190,110,0));mix-blend-mode:screen;transition:opacity 1.2s ease;animation:breathe 5s ease-in-out infinite}
+.emb .glow{position:absolute;left:49%;top:40.5%;width:64%;height:60%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,218,156,1),rgba(255,198,122,.5) 45%,rgba(255,190,110,0));mix-blend-mode:screen;transition:opacity 1.2s ease;animation:breathe 5s ease-in-out infinite}
 .emb .wash{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 49% 42%,rgba(255,196,120,.38),rgba(255,196,120,.08) 60%,rgba(255,196,120,0));mix-blend-mode:soft-light;transition:opacity 1.2s ease}
 .emb .core{position:absolute;left:49%;top:40.5%;width:13%;height:34%;transform:translate(-50%,-50%);border-radius:45%;background:radial-gradient(closest-side,rgba(255,250,232,1),rgba(255,226,170,.75) 55%,rgba(255,226,170,0));mix-blend-mode:screen;filter:blur(3px);transition:opacity .9s ease}
 @keyframes breathe{50%{opacity:.82}}
 .lamp-off .emb img{filter:brightness(.3) contrast(1.1)}
 .lamp-off .emb .glow,.lamp-off .emb .core,.lamp-off .emb .wash{opacity:0;animation:none}
 #crow{transition:box-shadow 1.2s ease}
-body:not(.lamp-off) #crow{box-shadow:0 40px 160px -20px rgba(255,190,100,.7),0 0 0 1px rgba(255,214,150,.35)}
+.work{position:relative}
+#amb{position:absolute;inset:0;z-index:5;pointer-events:none;transition:opacity 1.4s ease;
+background:radial-gradient(circle at var(--bx,70%) var(--by,50%),rgba(12,10,8,0) 0,rgba(12,10,8,0) calc(var(--r,400px)*.16),rgba(12,10,8,.2) calc(var(--r,400px)*.5),rgba(12,10,8,.14) calc(var(--r,400px)*.95),rgba(12,10,8,.06) calc(var(--r,400px)*1.5),rgba(12,10,8,0) calc(var(--r,400px)*2.2))}
+#amb::after{content:"";position:absolute;inset:0;mix-blend-mode:screen;animation:breathe 5s ease-in-out infinite;
+background:radial-gradient(circle at var(--bx,70%) var(--by,50%),rgba(255,214,150,.5) 0,rgba(255,200,128,.24) calc(var(--r,400px)*.22),rgba(255,196,120,.08) calc(var(--r,400px)*.6),rgba(255,196,120,0) calc(var(--r,400px)*1.1))}
+.lamp-off #amb,.sheetview #amb{opacity:0}
 .lsw{position:absolute;bottom:20px;right:20px;z-index:41;display:flex;align-items:center;gap:10px;border:0;background:#fff;border-radius:999px;padding:6px 6px 6px 14px;min-height:44px;box-shadow:0 1px 2px rgba(0,0,0,.08);font-size:14px;color:var(--ink)}
 .lsw-k{width:46px;height:28px;border-radius:999px;background:#1D1D1F;position:relative;transition:background .3s}
 .lsw-k i{position:absolute;top:3px;left:21px;width:22px;height:22px;border-radius:50%;background:#FFE2A8;box-shadow:0 0 12px 2px rgba(255,214,140,.9);transition:left .3s ease,background .3s,box-shadow .3s}
@@ -171,7 +176,7 @@ body:not(.lamp-off) #crow{box-shadow:0 40px 160px -20px rgba(255,190,100,.7),0 0
 @media(max-width:1000px){.uf{grid-template-columns:1fr;padding:40px 28px}.ufl .foot{margin-top:24px}}
 @media(max-width:760px){.grid2{grid-template-columns:1fr;grid-template-rows:none;gap:16px}.tile{grid-row:auto;display:flex;flex-direction:column;padding:32px 22px 26px}.card{border-radius:24px}.uf{padding:32px 22px}.stage{padding:12px}.wbody{grid-template-columns:1fr}.kpis b{font-size:18px}.card h3{font-size:32px}.uf h3{font-size:42px}.big .demo{min-height:420px}}
 </style>
-<section id="work" class="work"><div class="wrap">
+<section id="work" class="work"><div id="amb" aria-hidden="true"></div><div class="wrap">
 <div style="text-align:center">
 <h2 class="h2">What I've built.</h2>
 <p class="lede" style="margin:12px auto 0;max-width:760px">Companies, not side projects. Four in AI and a design studio since 2025, and four businesses before that. Try them.</p>
@@ -523,6 +528,7 @@ $('cview').addEventListener('click', (e) => {
   const sheet = b.dataset.v === 'sheet';
   $('cview').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
   $('cphoto').hidden = sheet; $('csheet').hidden = !sheet;
+  document.body.classList.toggle('sheetview', sheet);
   if (sheet) { draw(0); setTimeout(() => play(1), 350); }
 });
 
@@ -531,7 +537,14 @@ $('cview').addEventListener('click', (e) => {
   const box = document.querySelector('.cdemo'), emb = $('cphoto');
   const fit = () => { const cw = box.clientWidth, ch = box.clientHeight, sc = Math.max(cw / 900, ch / 1206), w = 900 * sc, h = 1206 * sc;
     emb.style.width = w + 'px'; emb.style.height = h + 'px'; emb.style.left = (cw - w) / 2 + 'px'; emb.style.top = (ch - h) * 0.4 + 'px'; };
-  const ro = new ResizeObserver(fit); ro.observe(box); fit();
+  const amb = $('amb'), work = $('work');
+  const place = () => { const r = emb.getBoundingClientRect(), w = work.getBoundingClientRect();
+    if (!r.width) return;
+    amb.style.setProperty('--bx', (r.left - w.left + r.width * 0.49) + 'px');
+    amb.style.setProperty('--by', (r.top - w.top + r.height * 0.405) + 'px');
+    amb.style.setProperty('--r', Math.max(260, box.clientWidth * 0.9) + 'px'); };
+  const ro = new ResizeObserver(() => { fit(); place(); }); ro.observe(box); ro.observe(work); fit(); place();
+  addEventListener('load', place);
   const setLight = (on) => {
     document.body.classList.toggle('lamp-off', !on);
     $('lsw').setAttribute('aria-checked', on);
